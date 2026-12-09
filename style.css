@@ -880,3 +880,26 @@ section {
     gap: 8px;
   }
 }
+
+/* ================= HUD animated project covers ================= */
+.project-anim-box {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  background-color: #0a0f1c;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  transition: border-color 0.3s ease;
+}
+.project-anim-box svg { width: 100%; height: 100%; display: block; }
+.project-card:hover .project-anim-box { border-bottom-color: rgba(94, 234, 212, 0.35); }
+.hud-t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9px; fill: #64748b; letter-spacing: 0.06em; }
+.hud-frame { fill: none; stroke: #334155; stroke-width: 1; }
+.hud-flow { fill: none; stroke-dasharray: 3 4; animation: hud-march 0.9s linear infinite; }
+@keyframes hud-march { to { stroke-dashoffset: -7; } }
+.hud-blink { animation: hud-blink 1.1s steps(1) infinite; }
+@keyframes hud-blink { 50% { opacity: 0; } }
+@media (max-width: 480px) { .project-anim-box { height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .hud-flow, .hud-blink { animation: none; } }
